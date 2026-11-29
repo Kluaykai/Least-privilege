@@ -1,1 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Int'l Computer Security Day — Least Privilege</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a30;
+      --text: #e6ecf8;
+      --muted: #9fb0d0;
+      --accent: #38bdf8;
+      --border: #23304d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 32px 16px;
+    }
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 4px 0 6px;
+      font-size: 2rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    blockquote {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      background: rgba(11, 16, 32, 0.55);
+      border-radius: 0 8px 8px 0;
+      color: var(--text);
+    }
+    .source {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .ai-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .ai-box h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Int'l Computer Security Day</span>
+      <h1>Least Privilege</h1>
+      <p class="subtitle">หลักการให้สิทธิ์เข้าถึงเฉพาะเท่าที่จำเป็นต่อหน้าที่และงานที่ได้รับมอบหมาย</p>
+    </header>
+
+    <section>
+      <h2>1. Keyword ที่เลือก</h2>
+      <p><strong>Least privilege</strong> (หลักการให้สิทธิ์น้อยที่สุด)</p>
+    </section>
+
+    <section>
+      <h2>2. นิยามตาม CISSP Glossary</h2>
+      <blockquote>
+        "The practice of only granting a user the minimal permissions necessary to perform their explicit job function."
+        <span class="source">อ้างอิง: ISC2 — CISSP Glossary (Student Guide)</span>
+      </blockquote>
+    </section>
+
+    <section>
+      <h2>3. นิยามจากแหล่งอื่นที่น่าเชื่อถือ</h2>
+      <blockquote>
+        "A security principle that a system should restrict the access privileges of users (or processes acting on behalf of users) to the minimum necessary to accomplish assigned tasks."
+        <span class="source">อ้างอิง: NIST Computer Security Resource Center (CSRC) / CNSSI 4009-2022</span>
+      </blockquote>
+    </section>
+
+    <section>
+      <h2>4. คำแปลด้วย GenAI (2 เครื่องมือ)</h2>
+      <div class="ai-grid">
+        <div class="ai-box">
+          <h3>Gemini</h3>
+          <p><strong>แปลจาก CISSP Glossary:</strong> แนวปฏิบัติที่ให้สิทธิ์แก่ผู้ใช้งานเพียงขั้นต่ำสุดเท่าที่จำเป็นต่อการทำหน้าที่ตามงานที่ระบุไว้อย่างชัดเจนเท่านั้น</p>
+          <p><strong>แปลจาก NIST:</strong> หลักการด้านความปลอดภัยที่ระบบควรจำกัดสิทธิ์การเข้าถึงของผู้ใช้ หรือโปรเซสที่ทำงานแทนผู้ใช้ ให้เหลือเพียงขั้นต่ำสุดที่จำเป็นต่องานที่ได้รับมอบหมาย</p>
+        </div>
+        <div class="ai-box">
+          <h3>ChatGPT</h3>
+          <p><strong>แปลจาก CISSP Glossary:</strong> การกำหนดสิทธิ์ให้ผู้ใช้เฉพาะเท่าที่น้อยที่สุดที่จำเป็นสำหรับปฏิบัติหน้าที่ในงานของตน</p>
+          <p><strong>แปลจาก NIST:</strong> หลักการความปลอดภัยที่ระบบต้องจำกัดสิทธิ์การเข้าถึงของทั้งผู้ใช้และโปรเซสที่ทำงานแทน ให้มีเพียงเท่าที่จำเป็นต่อการทำงานที่ได้รับมอบหมายให้สำเร็จ</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. ตัวอย่างในโลกความเป็นจริง</h2>
+      <ul>
+        <li><strong>ชีวิตประจำวัน:</strong> เวลาส่งลิงก์ไฟล์หรือโฟลเดอร์บน Google Drive ให้เพื่อนดูงาน ให้ตั้งเป็น <em>Viewer</em> (ดูได้อย่างเดียว) แทน <em>Editor</em> เพื่อกันการเผลอแก้หรือลบข้อมูลต้นฉบับ</li>
+        <li><strong>การทำงานด้าน IT / Security:</strong> พนักงานทั่วไปหรือผู้ดูแลระบบไม่ควรใช้บัญชีที่มีสิทธิ์สูงสุดทำงานประจำวัน และไม่ควรเปิดสิทธิ์เข้าถึงระบบหรือข้อมูลที่ไม่ได้ใช้ในงาน เพื่อลดความเสียหายหากบัญชีถูกยึดหรือเกิดข้อผิดพลาด</li>
+      </ul>
+    </section>
+
+    <footer>
+      Created for International Computer Security Day
+    </footer>
+  </div>
+</body>
+</html>
 
